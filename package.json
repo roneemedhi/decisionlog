@@ -1,0 +1,11 @@
+{
+  "name": "decisionlog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Free product decision record builder. Score options, record trade-offs, export clean Markdown.",
+  "scripts": {
+    "test": "node tests/logic.test.mjs",
+    "start": "python3 -m http.server 8000"
+  }
+}

@@ -1,0 +1,15 @@
+import assert from 'node:assert';
+import { weightedScore, rankOptions, validateDecision, buildMarkdown } from '../src/logic.js';
+assert.equal(weightedScore([5, 1], [3, 1]), 4);
+assert.equal(weightedScore([5], [0]), 0);
+const ranked = rankOptions([{ name: 'A', scores: [2, 2] }, { name: 'B', scores: [5, 4] }], [2, 1]);
+assert.equal(ranked[0].name, 'B');
+assert.ok(validateDecision({ title: '', options: [], criteria: [] }));
+assert.ok(validateDecision({ title: 'X', options: [{ name: 'A' }], criteria: [{ name: 'Cost', weight: 1 }] }));
+const d = { title: 'Pick onboarding flow', context: 'Drop-off at step 2.', criteria: [{ name: 'Impact', weight: 3 }, { name: 'Effort', weight: 1 }], options: [{ name: 'Shorten form', scores: [5, 4] }, { name: 'Add tour', scores: [2, 3] }], risks: 'Less data upfront.', revisit: '2027-01-15' };
+assert.equal(validateDecision(d), '');
+const md = buildMarkdown(d);
+assert.ok(md.includes('# Decision: Pick onboarding flow'));
+assert.ok(md.indexOf('Shorten form') < md.indexOf('Add tour'));
+assert.ok(md.includes('2027-01-15'));
+console.log('decisionlog: all tests passed');

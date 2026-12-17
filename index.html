@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DecisionLog, free product decision record builder</title><meta name="description" content="Score options against weighted criteria and export a clean Markdown decision record. Free, private, in your browser.">
+<link rel="stylesheet" href="src/styles.css"><link rel="manifest" href="public/manifest.webmanifest">
+<script src="https://auth.productbyronee.me/admin-check.js" defer></script></head>
+<body><div class="wrap"><header><strong>DecisionLog</strong><button class="ghost" id="theme">Dark / light</button></header>
+<h1>Decisions you can defend later.</h1><p class="tag">Name the decision, weight what matters, score each option 1 to 5, and export a Markdown record with context, trade-offs and a revisit date. Free, no account, nothing leaves your browser.</p>
+<section class="card"><h2>The decision</h2><label for="title">Title</label><input id="title" placeholder="e.g. Pick onboarding flow">
+<label for="context">Context</label><textarea id="context" rows="3" placeholder="What problem, what constraint, what happens if we wait?"></textarea>
+<div class="row"><div><label for="criteria">Criteria, one per line as name:weight</label><textarea id="criteria" rows="4">Impact:3
+Effort:1
+Risk:2</textarea></div>
+<div><label for="options">Options, one per line as name | scores separated by commas</label><textarea id="options" rows="4">Shorten the form | 5,4,3
+Add a product tour | 2,3,4</textarea></div></div>
+<label for="risks">Risks and trade-offs</label><textarea id="risks" rows="2"></textarea>
+<label for="revisit">Revisit date</label><input id="revisit" type="date">
+<p class="err" id="err"></p><button id="build">Build decision record</button><button class="ghost" id="sample">Load sample</button></section>
+<section class="card"><h2>Your record</h2><pre id="out">Your Markdown will appear here.</pre>
+<button id="copy">Copy Markdown</button><button class="ghost" id="download">Download .md</button><p id="msg"></p></section>
+<footer>Free tool by Ronee Medhi. Scores support judgement, they do not replace it. Data stays in your browser.</footer></div>
+<script type="module" src="src/app.js"></script></body></html>
