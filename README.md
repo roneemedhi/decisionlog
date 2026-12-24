@@ -2,13 +2,8 @@
 
 Free product decision record builder. Score options, record trade-offs, export clean Markdown.
 
-## Live Production App
-
-https://decision.productbyronee.me
-
-## Full Executive Portfolio
-
-https://productbyronee.me
+🚀 **Live Interactive Demo:** [Launch App](https://decision.productbyronee.me)  
+🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
 ## Run locally
 
