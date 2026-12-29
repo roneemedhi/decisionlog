@@ -9,6 +9,8 @@ Product decisions get lost in chat threads. DecisionLog scores the options, reco
 
 ![DecisionLog live demo home screen](docs/preview-desktop.jpg)
 
+![Phone preview](docs/preview-phone.jpg)
+
 ## Overview
 
 A free decision record builder with no account. Data stays in browser localStorage and nothing is uploaded.
