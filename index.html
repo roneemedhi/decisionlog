@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DecisionLog, free product decision record builder</title><meta name="description" content="Score options against weighted criteria and export a clean Markdown decision record. Free, private, in your browser.">
-<link rel="stylesheet" href="src/styles.css"><link rel="manifest" href="public/manifest.webmanifest">
-<script src="https://auth.productbyronee.me/admin-check.js" defer></script><style>/*responsive-basics*/html,body{overflow-x:clip}img,video,canvas,svg{max-width:100%}</style></head>
-<body><div class="wrap"><header><strong>DecisionLog</strong><button class="ghost" id="theme">Dark / light</button></header>
+<script src="theme.js"></script><link rel="stylesheet" href="src/styles.css"><link rel="manifest" href="public/manifest.webmanifest">
+<script src="https://auth.productbyronee.me/admin-check.js" defer></script></head>
+<body><div class="wrap"><header><strong>DecisionLog</strong><button class="ghost" id="theme" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme"><span data-theme-label>Dark</span></button></header>
 <h1>Decisions you can defend later.</h1><p class="tag">Name the decision, weight what matters, score each option 1 to 5, and export a Markdown record with context, trade-offs and a revisit date. Free, no account, nothing leaves your browser.</p>
 <section class="card"><h2>The decision</h2><label for="title">Title</label><input id="title" placeholder="e.g. Pick onboarding flow">
 <label for="context">Context</label><textarea id="context" rows="3" placeholder="What problem, what constraint, what happens if we wait?"></textarea>
@@ -13,9 +13,9 @@ Risk:2</textarea></div>
 Add a product tour | 2,3,4</textarea></div></div>
 <label for="risks">Risks and trade-offs</label><textarea id="risks" rows="2"></textarea>
 <label for="revisit">Revisit date</label><input id="revisit" type="date">
-<p class="err" id="err"></p><button id="build">Build decision record</button><button class="ghost" id="sample">Load sample</button></section>
+<p class="muted">Scores are limited to 1 to 5 and weights to 0 to 1,000 in this planner, inside the 0 to 1,000,000 guard. Anything outside is limited to that range and explained below, never silently scored.</p><p class="err" id="err" aria-live="polite"></p><button id="build">Build decision record</button><button class="ghost" id="sample">Load sample</button></section>
 <section class="card"><h2>Your record</h2><pre id="out">Your Markdown will appear here.</pre>
 <button id="copy">Copy Markdown</button><button class="ghost" id="download">Download .md</button><p id="msg"></p></section>
 </div>
-<script type="module" src="src/app.js"></script><footer class="rm-footer" style="padding:28px 16px 34px;text-align:center;font-size:.88rem;line-height:1.6;opacity:.85;border-top:1px solid rgba(127,127,127,.25);margin-top:48px">© Ronee Medhi · <a href="https://productbyronee.me/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">productbyronee.me</a> · <a href="https://www.linkedin.com/in/roneemedhi/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">LinkedIn</a></footer>
+<script type="module" src="src/app.js"></script><footer class="rm-footer">© Ronee Medhi · <a href="https://productbyronee.me/" target="_blank" rel="noopener noreferrer">productbyronee.me</a> · <a href="https://www.linkedin.com/in/roneemedhi/" target="_blank" rel="noopener noreferrer">LinkedIn</a></footer>
 </body></html>
