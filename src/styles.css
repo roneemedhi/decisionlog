@@ -1,14 +1,25 @@
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
-:root{--bg:#f4f5fb;--card:#fff;--ink:#191c2e;--muted:#5a5e78;--accent:#3f51b5;--line:#dde0f0}
-body.dark{--bg:#12141f;--card:#1b1e2e;--ink:#eceefc;--muted:#a6a9c4;--accent:#8b9cf5;--line:#2e324d}
+:root{color-scheme:light;--bg:#f4f5fb;--card:#fff;--ink:#191c2e;--muted:#4c5069;--accent:#3f51b5;--on-accent:#fff;--err:#b3261e;--line:#8a8fb3}
+[data-theme="dark"]{--bg:#12141f;--card:#1b1e2e;--ink:#eceefc;--muted:#a6a9c4;--accent:#8b9cf5;--on-accent:#12141f;--err:#f2b8b5;--line:#5b628a}
 .wrap{max-width:920px;margin:0 auto;padding:24px 18px 64px}header{display:flex;justify-content:space-between;align-items:center;gap:12px}
 h1{font-size:clamp(2rem,6vw,3.2rem);margin:.4em 0 .1em;letter-spacing:-.02em}.tag{color:var(--muted);max-width:60ch}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
 label{display:block;font-weight:600;margin:10px 0 4px}input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.row{grid-template-columns:1fr}}
-button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;margin:8px 8px 0 0}
+button{background:var(--accent);color:var(--on-accent);min-height:48px;border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;margin:8px 8px 0 0}
 button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .pill{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid var(--line);font-size:.85em;margin-right:6px}
 .expired{color:#b3261e}.use-now{color:#b26a00}.soon{color:#8a6d00}.ok{color:var(--accent)}
-li{margin:8px 0}.err{color:#b3261e;font-weight:600}pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto}
+li{margin:8px 0}.err{color:var(--err);font-weight:600}pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto}
 footer{color:var(--muted);font-size:.9em;margin-top:32px}
+/* Batch 9 UI/UX audit, 1 Jan 2027: AA light/dark, flat, no 3D. */
+[data-theme="dark"]{color-scheme:dark}
+html,body{overflow-x:clip}img,video,canvas,svg{max-width:100%}
+input,select,textarea{min-height:48px}textarea{min-height:auto}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+.muted{color:var(--muted)}
+pre{overflow-wrap:anywhere}
+.rm-footer{padding:28px 16px 34px;text-align:center;font-size:.88rem;line-height:1.6;color:var(--muted);border-top:1px solid var(--line);margin-top:48px}
+.rm-footer a{color:inherit;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px;padding:4px 2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
